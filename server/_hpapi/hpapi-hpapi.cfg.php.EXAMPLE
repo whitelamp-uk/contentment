@@ -1,0 +1,108 @@
+<?php
+
+// UNIT TESTING - DO NOT RESTRICT WITH hpapi_run OR hpapi_call; REQUIRES sprModel IN REQUEST
+define ( 'HPAPI_DANGER_MODE',               false                                                                                   );
+
+
+// DIAGNOSTIC
+define ( 'HPAPI_DIAGNOSTIC_EMAIL_REGEXP',   '^(sysadmin|orgadmin|test\.1)@no\.where$'                                               );
+// Under normal circumstances this should be null. It is an argument to new \DateTime() to fake data time eg. '@1534487400'
+define ( 'HPAPI_DIAGNOSTIC_FAKE_NOW',       null                                                                                    );
+
+
+// AUDIT
+// Use this column name (if it exists) to store the user ID
+// that last changed the data in a table row
+define ( 'HPAPI_AUDIT_COLUMN',              'changer'                                                                               );
+
+
+// LOGGING
+define ( 'HPAPI_LOG_LAST_OUTPUT',           false                                                                                   );
+define ( 'HPAPI_LOG_LAST_FILE',             HPAPI_DIR_LOG.'/hpapi-last-output.log'                                                  );
+
+
+// TIME
+define ( 'HPAPI_TZNAME_DEFAULT',            'Europe/London'                                                                         );
+
+
+// BLACKLIST FILE
+define ('HPAPI_BLACKLIST_ARRAY',            HPAPI_DIR_LOG.'/hpapi-sec-blacklist.php.log'                                            );
+
+
+// REDIRECTION (LEAVE EMPTY TO NOT REDIRECT)
+define ( 'HPAPI_URL_HTML_HEADER',           './web.php'                                                                             );
+define ( 'HPAPI_URL_OTHER_HEADER',          ''                                                                                      );
+
+
+// FLAG FILES (FILE EXISTS = TRUE)
+define ( 'HPAPI_FLAG_API_UNAVAILABLE',      HPAPI_DIR_CONFIG.'/unavailable.flag'                                                    );
+
+
+// INFORMATIONAL
+define ( 'HPAPI_META_DESCRIPTION',          'HTTP POST API for My Organisation'                                                     );
+
+
+// DATABASE MODELS
+define ( 'HPAPI_MODELS_PDO_DFN',            HPAPI_DIR_CONFIG.'/hpapi-pdo.dfn.json'                                                  );
+define ( 'HPAPI_MODELS_CFG',                HPAPI_DIR_CONFIG.'/hpapi-models.cfg.json'                                               );
+
+
+// HPAPI PRIVILEGES - HPAPI_PRIVILEGES_DYNAMIC is useful in development but slow in production
+define ( 'HPAPI_PRIVILEGES_DYNAMIC',        true                                                                                    );
+define ( 'HPAPI_PRIVILEGES_FILE',           HPAPI_DIR_CONFIG.'/hpapi-privileges.array.php'                                          );
+
+
+// HPAPI PERMISSIONS - HPAPI_PERMISSIONS_DYNAMIC is useful in development but slow in production
+define ( 'HPAPI_PERMISSIONS_DYNAMIC',       true                                                                                    );
+define ( 'HPAPI_PERMISSIONS_FILE',          HPAPI_DIR_CONFIG.'/hpapi-permissions.array.php'                                         );
+
+
+// CODE ERROR REPORTING
+define ( 'HPAPI_PHP_ERROR_LEVEL',           E_ALL                                                                                   );
+
+
+// SSL ENFORCEMENT
+define ( 'HPAPI_SSL_ENFORCE',               true                                                                                    );
+
+
+// REQUEST STRING LENGTH
+define ( 'HPAPI_POST_BYTES_MAX',            524288                                                                                  );
+// RETURN VALUE STRING LENGTH
+define ( 'HPAPI_RETURN_BYTES_MAX',          8388608                                                                                 );
+
+
+// PASSWORD MANAGEMENT
+define ( 'HPAPI_HASH_COST',                 12                                                                                      );
+define ( 'HPAPI_HASH_ALGO',                 PASSWORD_DEFAULT                                                                        );
+define ( 'HPAPI_PASSWORD_DAYS',             null                                                                                    );
+define ( 'HPAPI_PASSWORD_DAYS_TEMP',        1                                                                                       );
+
+
+// KEY MANAGEMENT
+define ( 'HPAPI_KEY_RELEASE_MINS',          15                                                                                      );
+
+
+// TOKEN MANAGEMENT
+// Length of token
+define ( 'HPAPI_TOKEN_BYTES',               64                                                                                      );
+// Duration of token
+define ( 'HPAPI_TOKEN_LIFE_MINS',           30                                                                                      );
+// Server stored expiry slightly longer than that reported to client
+define ( 'HPAPI_TOKEN_EXTRA_SECONDS',       60                                                                                      );
+// Extend token expiry on each request
+define ( 'HPAPI_TOKEN_LIFE_EXTEND',         true                                                                                    );
+
+
+// JSON DEPTH AND ENCODING OPTIONS (JSON_PRETTY_PRINT is handy for development)
+define ( 'HPAPI_JSON_DEPTH',                512                                                                                     );
+define ( 'HPAPI_JSON_OPTIONS',              JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE                                           );
+
+
+// APPLICATION CLASSES
+require_once HPAPI_DIR_HPAPI.'/whitelamp-uk/hpapi-hpapi/Hpapi/Hpapi.class.php';
+require_once HPAPI_DIR_HPAPI.'/whitelamp-uk/hpapi-hpapi/Hpapi/Db.class.php';
+
+
+// HPAPI SERVER HTTP HEADERS
+require_once HPAPI_DIR_CONFIG.'/hpapi-server.hdr.php';
+

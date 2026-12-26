@@ -1,0 +1,11 @@
+
+
+**/config.*
+!**/*example*
+!**/*EXAMPLE*
+
+**/*.sublime-workspace
+
+# Ignore LibreOffice temporary files
+.*.*#
+
